@@ -76,7 +76,7 @@ export const getAllRecipes: GetAllRecipes = async ({
     });
     return { recipes, lastRecipeDoc: lastDoc };
   } catch (e) {
-    console.log(e);
+    console.error(e);
     throw Error("Something went wrong getting recipes");
   }
 };
@@ -99,7 +99,7 @@ export const updateRecipe = async ({
 
     await setDoc(recipeDoc, { ...noUploadsRecipe, photoUrls });
   } catch (e) {
-    console.log(e, noUploadsRecipe);
+    console.error(e, noUploadsRecipe);
     throw Error("Something went wrong updating recipe");
   }
 };
@@ -130,7 +130,7 @@ export const addRecipe = async ({
 
     return noIdRecipe.slug;
   } catch (e) {
-    console.log(e);
+    console.error(e);
     throw Error("Something went wrong adding recipe");
   }
 };
@@ -143,7 +143,7 @@ export const archiveRecipe = async (id: string) => {
     await deleteOldPhotos(recipe.photoUrls);
     await deleteDoc(recipeDoc);
   } catch (e) {
-    console.log(e);
+    console.error(e);
     throw Error("Something went wrong deleting recipe");
   }
 };
@@ -155,7 +155,7 @@ export const unarchiveRecipe = async (id: string) => {
     await setDoc(doc(db, DB_RECIPE_ROOT, id), recipe);
     await deleteDoc(archivedDoc);
   } catch (e) {
-    console.log(e);
+    console.error(e);
     throw Error("Something went wrong unarchiving recipe");
   }
 };
@@ -166,7 +166,7 @@ export const getArchivedRecipeBySlug = async (
   try {
     return getRecipeBySlug(slug, true);
   } catch (e) {
-    console.log(e);
+    console.error(e);
     throw Error("Something went wrong getting archived recipe");
   }
 };
@@ -200,7 +200,6 @@ export const getUserById = async (id: string): Promise<User> => {
   if (docSnap.exists()) {
     return docSnap.data() as User;
   } else {
-    console.log(docSnap);
     throw Error("Couldn't find user with id");
   }
 };
@@ -240,7 +239,7 @@ export const deleteOldPhotos = async (
     });
     await Promise.all(photoRefs);
   } catch (e) {
-    console.log(e);
+    console.error(e);
     throw Error("Couldn't delete old photos");
   }
 };
@@ -276,7 +275,7 @@ export const addSearchTerms = async (id: string, terms: Array<string>) => {
   try {
     await updateDoc(recipeDoc, { searchTerms });
   } catch (e) {
-    console.log(e);
+    console.error(e);
     throw Error("Something went wrong updating search terms");
   }
 };
@@ -326,7 +325,7 @@ export const searchForRecipe = async (
       return [];
     }
   } catch (e) {
-    console.log(e);
+    console.error(e);
     throw Error(
       "Something went wrong searching for search term: " + searchTerm,
     );

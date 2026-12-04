@@ -29,7 +29,7 @@ export const useUser: () => UserContextType = () => {
           setLoggedIn(true);
           setGoogleUser(gUser);
         })
-        .catch((e) => console.log(e));
+        .catch((e) => console.error(e));
     } else {
       clearUserLocalStorage();
     }
