@@ -15,6 +15,7 @@
   "dependencies": {
     "@react-oauth/google": "^0.12.1",
     "@types/uuid": "^10.0.0",
+    "@vercel/analytics": "^2.0.1",
     "firebase": "^10.12.5",
     "framer-motion": "^11.3.29",
     "jwt-decode": "^4.0.0",
