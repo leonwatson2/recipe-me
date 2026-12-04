@@ -14,11 +14,17 @@ export const ProfileButton: FC<ProfileButtonProps> = ({ dialogRef }) => {
     <button
       className="my-auto"
       onClick={(e) => {
-        if (dialogRef && dialogRef.current) {
-          dialogRef.current.show();
-          setDialogOpen(!isDialogOpen);
-          e.stopPropagation();
+        const dialog = dialogRef?.current;
+        if (!dialog) return;
+
+        if (isDialogOpen) {
+          dialog.close();
+          setDialogOpen(false);
+        } else {
+          dialog.show();
+          setDialogOpen(true);
         }
+        e.stopPropagation();
       }}
     title={googleUser ? `${ googleUser.given_name } profile`:''}
     >

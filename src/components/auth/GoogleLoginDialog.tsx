@@ -22,8 +22,10 @@ export const GoogleLoginDialog = forwardRef<
   ]);
   useEffect(()=>{
     const addOutsideClick = (e: MouseEvent)=>{
-      if(!innerRef.current?.contains(e.target as Node) && isDialogOpen){
-          setDialogOpen(false);
+      const dialog = innerRef.current;
+      if (dialog && !dialog.contains(e.target as Node) && isDialogOpen) {
+        dialog.close();
+        setDialogOpen(false);
       }
     };
     window.addEventListener('click', addOutsideClick)
