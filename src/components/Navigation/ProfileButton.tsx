@@ -1,21 +1,26 @@
 import { FC } from "react";
 import { SVG } from "../../assets/SvgElements";
 import { useUserContext } from "../auth";
+import { useDialogContext } from "@utils/contexts/dialog-context";
 
 type ProfileButtonProps = {
   dialogRef?: React.RefObject<HTMLDialogElement>;
 };
 export const ProfileButton: FC<ProfileButtonProps> = ({ dialogRef }) => {
   const { googleUser } = useUserContext();
+  const { setDialogOpen, isDialogOpen } = useDialogContext()
   //TODO: blur background on open const { setDialogOpen } = useDialogContext()
   return (
     <button
       className="my-auto"
-      onClick={() => {
+      onClick={(e) => {
         if (dialogRef && dialogRef.current) {
           dialogRef.current.show();
+          setDialogOpen(!isDialogOpen);
+          e.stopPropagation();
         }
       }}
+    title={googleUser ? `${ googleUser.given_name } profile`:''}
     >
       {googleUser?.picture ? (
         <div className="rounded-full overflow-hidden">

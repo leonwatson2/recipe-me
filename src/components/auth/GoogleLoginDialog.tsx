@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle, useRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import { DialogBox } from "../../utils/components/DialogBox";
 import { GoogleLogin } from "@react-oauth/google";
 import { getGoogleUserData } from "./actions";
@@ -15,11 +15,22 @@ export const GoogleLoginDialog = forwardRef<
   GoogleLoginDialog
 >(({ onSuccess }, ref) => {
   const { login, loggedIn, logout } = useUserContext();
-  const { setDialogOpen } = useDialogContext();
+  const { setDialogOpen, isDialogOpen } = useDialogContext();
   const innerRef = useRef<HTMLDialogElement>(null);
   useImperativeHandle(ref, () => innerRef?.current as HTMLDialogElement, [
     innerRef,
   ]);
+  useEffect(()=>{
+    const addOutsideClick = (e: MouseEvent)=>{
+      if(!innerRef.current?.contains(e.target as Node) && isDialogOpen){
+          setDialogOpen(false);
+      }
+    };
+    window.addEventListener('click', addOutsideClick)
+    return ()=>{
+      window.removeEventListener('click', addOutsideClick);
+    }
+  },[isDialogOpen]);
   return (
     <DialogBox
       title={loggedIn ? "Logout" : "Login"}
@@ -34,7 +45,27 @@ export const GoogleLoginDialog = forwardRef<
       >
         Cancel
       </Button>
-      {loggedIn ? (
+      <div
+        className={`grid justify-center m-0 ${loggedIn ? "hidden" : ""}`}
+        aria-hidden={loggedIn}
+      >
+        <GoogleLogin
+          onSuccess={(crendentialResponse) => {
+            const googleUser = getGoogleUserData(
+              crendentialResponse?.credential || "",
+            );
+            login(googleUser);
+            innerRef?.current?.close();
+            setDialogOpen(false);
+            updateUserLocalStorage(crendentialResponse.credential || "");
+            onSuccess && onSuccess();
+          }}
+          onError={() => {
+            console.error("Error while logging in");
+          }}
+        />
+      </div>
+      {loggedIn && (
         <Button
           onClick={() => {
             setDialogOpen(false);
@@ -44,24 +75,6 @@ export const GoogleLoginDialog = forwardRef<
         >
           Logout
         </Button>
-      ) : (
-        <div className="grid justify-center m-0">
-          <GoogleLogin
-            onSuccess={(crendentialResponse) => {
-              const googleUser = getGoogleUserData(
-                crendentialResponse?.credential || "",
-              );
-              login(googleUser);
-              innerRef?.current?.close();
-              setDialogOpen(false);
-              updateUserLocalStorage(crendentialResponse.credential || "");
-              onSuccess && onSuccess();
-            }}
-            onError={() => {
-              console.log("Error while logging in");
-            }}
-          />
-        </div>
       )}
     </DialogBox>
   );
