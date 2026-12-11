@@ -7,7 +7,7 @@ export type UserContextType = {
   loggedIn: boolean;
   loadingUser: boolean;
   user?: User;
-  login: (googleUser: GoogleUser) => void;
+  login: () => void | Promise<void>;
   logout: () => void;
 };
 
@@ -38,7 +38,8 @@ export const clearUserLocalStorage = () => {
 };
 export const hasValidUserStorage = () => {
   if (localStorage.getItem(LS_CREDS)) {
-    const expireDateJSON = localStorage.getItem(LS_EXPIRE) as string;
+    const expireDateJSON = localStorage.getItem(LS_EXPIRE);
+    if (!expireDateJSON) return false;
     const expireDate = new Date(expireDateJSON);
     const currentTime = new Date();
     if (expireDate.valueOf() > currentTime.valueOf()) {

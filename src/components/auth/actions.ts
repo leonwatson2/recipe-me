@@ -1,6 +1,7 @@
 import { CredentialResponse } from "@react-oauth/google";
 import { GoogleUser, isGoogleUser } from "./types";
 import { jwtDecode } from "jwt-decode";
+import { authMessages } from "./messages";
 
 export const getGoogleUserData = (
   credential: CredentialResponse["credential"],
@@ -14,5 +15,5 @@ export const getGoogleUserData = (
     // Treat malformed credentials the same as invalid Google user claims.
   }
 
-  throw Error("User decoding failed");
+  throw Error(authMessages.errors.invalidCredential);
 };
