@@ -14,6 +14,33 @@
   max-width: 195px;
 }
 
+.yumm-logo-gingerbread-frame {
+  fill: #9b5b35;
+  stroke: #f7dfaa;
+  stroke-dasharray: 7 6;
+  stroke-linecap: butt;
+}
+
+.yumm-logo-seasonal .yumm-logo-line {
+  stroke: #fff1d0;
+}
+
+.yumm-logo-seasonal .yumm-logo-hat {
+  stroke: #f7dfaa;
+}
+
+.yumm-logo-gingerbread-decorations {
+  fill: none;
+  stroke: #f7dfaa;
+  stroke-linecap: round;
+  stroke-width: 6;
+}
+
+.yumm-logo-gingerbread-decorations circle {
+  fill: #d92e4a;
+  stroke: none;
+}
+
 .yumm-logo-hat {
   transform-box: fill-box;
   transform-origin: center bottom;
