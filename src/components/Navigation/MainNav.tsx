@@ -1,11 +1,11 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { SVG } from "../../assets/SvgElements";
 import { useCallback, useRef } from "react";
 import { ProfileButton } from "./ProfileButton";
 import { GoogleLoginDialog, useUserContext } from "../auth";
 import { SearchBar } from "./SearchBar";
 import { HamburgerMenu } from "./HamburgerMenu";
 import { MainNavWrapper } from "./MainNavWrapper";
+import { YummLogo } from "./YummLogo";
 import { navLinks } from "../../routes";
 import { ARCHIVE_PATH, RECIPE_PATH } from "@utils";
 
@@ -31,13 +31,12 @@ export function MainNav() {
     <>
       <MainNavWrapper>
         <li className="logo-container min-w-[195px] border-x-grey pt-2">
-          <Link to="/">
-            <SVG
-              title="yummm"
-              height={100}
-              className="absolute max-w-[195px]"
-              svgClassName="the-hat stroke-white"
-            />
+          <Link
+            aria-label="Recipe Book home"
+            className="yumm-logo-link relative block h-[100px] max-w-[195px]"
+            to="/"
+          >
+            <YummLogo />
           </Link>
         </li>
         {navLinks.map((link) => {

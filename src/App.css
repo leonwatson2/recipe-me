@@ -9,6 +9,77 @@
   height: 100%;
 }
 
+.yumm-logo {
+  position: absolute;
+  max-width: 195px;
+}
+
+.yumm-logo-hat {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.yumm-logo-line {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 420ms ease-out;
+}
+
+.yumm-logo-link:hover .yumm-logo-hat,
+.yumm-logo-link:focus-visible .yumm-logo-hat {
+  animation: yumm-logo-hat-bounce 520ms ease-in-out;
+}
+
+.yumm-logo-line-1 {
+  transition-delay: 90ms;
+}
+
+.yumm-logo-line-2 {
+  transition-delay: 45ms;
+}
+
+.yumm-logo-line-3 {
+  transition-delay: 0ms;
+}
+
+.yumm-logo-link:hover .yumm-logo-line-1,
+.yumm-logo-link:focus-visible .yumm-logo-line-1 {
+  transform: scaleX(0.82);
+  transition-delay: 0ms;
+}
+
+.yumm-logo-link:hover .yumm-logo-line-2,
+.yumm-logo-link:focus-visible .yumm-logo-line-2 {
+  transform: scaleX(0.66);
+  transition-delay: 45ms;
+}
+
+.yumm-logo-link:hover .yumm-logo-line-3,
+.yumm-logo-link:focus-visible .yumm-logo-line-3 {
+  transform: scaleX(0.5);
+  transition-delay: 90ms;
+}
+
+@keyframes yumm-logo-hat-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yumm-logo-link:hover .yumm-logo-hat,
+  .yumm-logo-link:focus-visible .yumm-logo-hat,
+  .yumm-logo-link:hover .yumm-logo-line,
+  .yumm-logo-link:focus-visible .yumm-logo-line {
+    animation: none;
+    transition: none;
+  }
+}
+
 .preparation ol > li {
   counter-increment: step-counter;
 }
