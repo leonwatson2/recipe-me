@@ -1,16 +1,19 @@
 import { motion } from "framer-motion";
 
 export function YummLogo() {
+  const gingerbreadSeason = isGingerbreadSeason();
+
   return (
     <svg
       aria-hidden="true"
-      className="yumm-logo stroke-white"
+      className={`yumm-logo stroke-white ${gingerbreadSeason ? "yumm-logo-seasonal" : ""}`}
       height="100%"
       width="100%"
       viewBox="0 0 200 250"
     >
       <g scale={1.4}>
         <motion.rect
+          className={gingerbreadSeason ? "yumm-logo-gingerbread-frame" : undefined}
           rx="18"
           x="0"
           y="10"
@@ -18,11 +21,12 @@ export function YummLogo() {
           height="200"
           fill="none"
           strokeWidth="12"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1.01 }}
-          transition={{ duration: 1.2, delay: 0.5 }}
+          initial={gingerbreadSeason ? false : { pathLength: 0 }}
+          animate={gingerbreadSeason ? undefined : { pathLength: 1.01 }}
+          transition={gingerbreadSeason ? undefined : { duration: 1.2, delay: 0.5 }}
           d="M55 37c-20 -2.5,-20 30.5, 0 25 m 0 2 l 0 25 m 0 2 l 45 0"
         />
+        {gingerbreadSeason && <GingerbreadDecorations />}
         <g className="yumm-logo-hat">
           <motion.g
             initial={{ scale: 0 }}
@@ -89,5 +93,34 @@ export function YummLogo() {
         />
       </g>
     </svg>
+  );
+}
+
+function isGingerbreadSeason(date = new Date()) {
+  const month = date.getMonth();
+
+  if (month === 0) {
+    return date.getDate() === 1;
+  }
+
+  if (month === 11) {
+    return true;
+  }
+
+  if (month !== 10) {
+    return false;
+  }
+
+  const firstNovemberDay = new Date(date.getFullYear(), 10, 1).getDay();
+  const thanksgivingDay = 22 + ((4 - firstNovemberDay + 7) % 7);
+  return date.getDate() > thanksgivingDay;
+}
+
+function GingerbreadDecorations() {
+  return (
+    <g className="yumm-logo-gingerbread-decorations">
+      <circle cx="28" cy="36" r="5" />
+      <circle cx="132" cy="36" r="5" />
+    </g>
   );
 }
