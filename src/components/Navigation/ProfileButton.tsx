@@ -21,7 +21,7 @@ export const ProfileButton: FC<ProfileButtonProps> = ({ dialogRef }) => {
           dialog.close();
           setDialogOpen(false);
         } else {
-          dialog.show();
+           dialog.showModal();
           setDialogOpen(true);
         }
         e.stopPropagation();

@@ -25,18 +25,13 @@ export function isUser(user: User): user is User {
 export function isGoogleUser(user: unknown): user is GoogleUser {
   if (typeof user !== "object" || user === null) return false;
 
-  const candidate = user as Partial<GoogleUser>;
   return (
-    typeof candidate.sub === "string" &&
-    candidate.sub.length > 0 &&
-    typeof candidate.email === "string" &&
-    candidate.email.length > 0 &&
-    (candidate.given_name === undefined ||
-      typeof candidate.given_name === "string") &&
-    (candidate.family_name === undefined ||
-      typeof candidate.family_name === "string") &&
-    (candidate.name === undefined || typeof candidate.name === "string") &&
-    (candidate.picture === undefined || typeof candidate.picture === "string")
+    "sub" in user && typeof user.sub === "string" && user.sub.length > 0 &&
+    "email" in user && typeof user.email === "string" && user.email.length > 0 &&
+    (!("given_name" in user) || user.given_name === undefined || typeof user.given_name === "string") &&
+    (!("family_name" in user) || user.family_name === undefined || typeof user.family_name === "string") &&
+    (!("name" in user) || user.name === undefined || typeof user.name === "string") &&
+    (!("picture" in user) || user.picture === undefined || typeof user.picture === "string")
   );
 }
 
@@ -46,7 +41,7 @@ export function createFakeUser(user: Partial<User> = {}): User {
     isAdmin: false,
     favorites: [],
     ...user,
-  } as User;
+  };
 }
 
 export function createFakeGoogleUser(user: Partial<GoogleUser>): GoogleUser {
